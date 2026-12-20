@@ -1,0 +1,9 @@
+Carbonite Instance Quests
+
+The location data in CarboniteInstanceQuests.lua is derived from the AzerothCore world
+database (https://github.com/azerothcore/azerothcore-wotlk), which is licensed under the
+GNU General Public License version 2 (GPL-2.0). This data addon is therefore distributed
+under the GPL-2.0 as well. See https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+Map floor bounds used for the coordinate conversion come from the game client's
+DungeonMap.dbc (as shipped in the WDM patch, https://github.com/Trimitor/WDM-patch).

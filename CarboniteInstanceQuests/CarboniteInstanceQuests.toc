@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: Carbonite Instance Quests
+## Version: 1.00
+## Author: Lidless
+## Notes: Quest objective and NPC locations inside classic, TBC and WotLK instances for Carbonite (Grimfall fork). Data from the AzerothCore world database (GPL-2.0).
+## Dependencies: Carbonite
+## DefaultState: Enabled
+
+CarboniteInstanceQuests.lua
