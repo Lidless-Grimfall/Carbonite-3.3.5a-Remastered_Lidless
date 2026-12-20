@@ -5751,12 +5751,11 @@ local lis=self.Lis
 lis:Emp()
 end
 function Nx.U_23(col1)
-local rshift=bit.rshift
-local band=bit.band
-local r=rshift(col1,24)/255
-local g=band(rshift(col1,16),0xff)/255
-local b=band(rshift(col1,8),0xff)/255
-local a=band(col1,0xff)/255
+local c=(tonumber(col1) or 0)%4294967296
+local r=floor(c/16777216)/255
+local g=floor(c/65536)%256/255
+local b=floor(c/256)%256/255
+local a=c%256/255
 return r,g,b,a
 end
 function Nx:TTSCW(con1,zon,zx,zy,caT,min3,wor1,sil)
