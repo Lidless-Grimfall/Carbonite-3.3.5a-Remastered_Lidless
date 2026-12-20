@@ -10665,6 +10665,9 @@ if not ok and Nx.DLog then
 Nx.DLog("Instance map",tostring(id),"Instance map "..tostring(id)..": "..tostring(err))
 end
 self:SIM(id)
+if self.IMI then
+pcall(self.FIM,self)
+end
 else
 self:SIM()
 end
@@ -27112,7 +27115,9 @@ self:CeM()
 return
 end
 if self.InI then
+if not self:FIM() then
 self:Mov(self.PlX,self.PlY,20,30)
+end
 return
 end
 SetMapToCurrentZone()
@@ -27171,4 +27176,19 @@ d={}
 NxData.NXInMap=d
 end
 d[rid]=t
+end
+function Nx.Map:FIM()
+if not self.IMI or not self.IMWX1 or not self.Frm then
+return
+end
+self.MaW=self.Frm:GetWidth()-self.PaX*2
+self.MaH=self.Frm:GetHeight()-self.TiH
+local w,h=1002/256,668/256
+if self.IMA then
+w,h=668/256,668/256
+end
+local lvl=max(GetCurrentMapDungeonLevel() or 1,1)
+local sca=min(self.MaW/w,self.MaH/h)*.95
+self:Mov(self.IMWX1+w/2,self.IMWY1+(lvl-1)*h+h/2,sca,30)
+return true
 end
