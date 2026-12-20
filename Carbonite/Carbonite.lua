@@ -27517,6 +27517,7 @@ Nx.QIBB={
 [27022]={[1]="i|I%$|J&&|M'$|N(%|P)${Q+&}T)$"},
 [24582]={[1]="duq&$ur(%vt()uz((v&$vÄ%$vÅ$$"},
 }
+tinsert(Nx.QIBA,{11533,4,"hsä$$sã%(sê&%rí'$qì($nî,$pï+$qñ+$ró+$sò+$tô*$uö&$uõ%$uú$$"})
 for _,a in ipairs(Nx.QIBA) do
 local q=Nx.Que1[a[1]]
 local o=q and q[a[2]]
