@@ -5953,10 +5953,14 @@ local fOS=eSc1<=s
 if maI>=5000 and maI<6000 then
 fOS=true
 end
-if maI==1026 or maI==1027 then
+local inM=self:IIM(maI) and Nx.Map.InI1[maI]
+if maI==1026 or maI==1027 or inM then
 fOS=true
 end
-if fOS or win1.Cit or self:IBGM(maI) then
+if inM then
+self:MCZT(true)
+self:UMF()
+elseif fOS or win1.Cit or self:IBGM(maI) then
 for n,id in ipairs(self.MDO) do
 self:UpO1(id,.8,true)
 end
@@ -9951,7 +9955,7 @@ end
 local x,y=map:GZP(map.MaI,wx,wy)
 x=floor(x*10)/10
 y=floor(y*10)/10
-local dis=((wx-map.PlX) ^ 2+(wy-map.PlY) ^ 2) ^ .5*4.575
+local dis=((wx-map.PlX) ^ 2+(wy-map.PlY) ^ 2) ^ .5*map:YPU(wx,wy,map.PlX,map.PlY)
 cLXY=format("|cff80b080%.1f %.1f %.0f yds",x,y,dis)
 cLS=cLXY
 local nam=UpdateMapHighlight(x/100,y/100)
@@ -19545,7 +19549,7 @@ end
 function Nx.Map:DrT1(srX,srY,dsX,dsY,tex2,mod1,nam)
 local x=dsX-srX
 local y=dsY-srY
-local dis=(x*x+y*y) ^ .5
+local dis=(x*x+y*y) ^ .5*self:YPU(srX,srY,dsX,dsY)/4.575
 self.TDY=dis*4.575
 if tex2~=false then
 local f=self:GeI1(1)
@@ -23093,7 +23097,7 @@ end
 local tar1=self.Tar[1]
 local x=tar1.TMX-self.PlX
 local y=tar1.TMY-self.PlY
-local diY=(x*x+y*y) ^ .5*4.575
+local diY=(x*x+y*y) ^ .5*self:YPU(self.PlX,self.PlY,tar1.TMX,tar1.TMY)
 if diY<(tar1.Rad or 7) then
 if tar1.TaT~="Q" then
 self.UTD=20
@@ -23374,7 +23378,7 @@ local win1=self.MWI[maI]
 local opt=self.LOp
 local alR1=opt.NXDetailScale*.35
 local s=opt.NXDetailScale-alR1
-if self.ScD<=s or opt.NXDetailAlpha<=0 or self:IBGM(maI) or maI==1026 or maI==1027 then
+if self.ScD<=s or opt.NXDetailAlpha<=0 or self:IBGM(maI) or maI==1026 or maI==1027 or self:IIM(maI) and Map.InI1[maI] then
 self:HMF()
 return
 end
@@ -26536,7 +26540,7 @@ end
 Nx:SEB("Name","",self,fun)
 end
 function Nx.Map:MoC1()
-if self.CuO.NXWorldShow and self.MaI~=1026 and self.MaI~=1027 then
+if self.CuO.NXWorldShow and self.MaI~=1026 and self.MaI~=1027 and not(self:IIM(self.MaI) and Nx.Map.InI1[self.MaI]) then
 for coN=1,Nx.Map.CoC do
 local lvl=coN~=4 and self.Lev or self.Lev+1
 self:MZT(coN,0,self.CoF[coN],self.WoA,lvl)
@@ -27191,4 +27195,78 @@ local lvl=max(GetCurrentMapDungeonLevel() or 1,1)
 local sca=min(self.MaW/w,self.MaH/h)*.95
 self:Mov(self.IMWX1+w/2,self.IMWY1+(lvl-1)*h+h/2,sca,30)
 return true
+end
+function Nx.Map:YPU(x1,y1,x2,y2)
+local maI=self.IMI
+if not maI or not self.IMWX1 then
+return 4.575
+end
+local w=1002/256
+local x0,y0=self.IMWX1,self.IMWY1
+local function inI(x,y)
+return x and x>=x0-.01 and x<=x0+w+.01 and y>=y0-.01
+end
+if not(inI(x1,y1) and inI(x2,y2)) then
+return 4.575
+end
+local d=NxData and NxData.NXInSc
+local wy=d and(d[maI..":"..max(GetCurrentMapDungeonLevel() or 1,1)] or d[maI]) or 500
+return wy/w
+end
+do
+local las
+local smp={}
+local f=CreateFrame("Frame")
+local acc=0
+f:SetScript("OnUpdate",function(_,ela)
+acc=acc+ela
+if acc<.25 then
+return
+end
+local dt=acc
+acc=0
+local ok,err=pcall(function()
+local map=Nx.Map:GeM(1)
+if not map or not map.InI or not map.IMI or UnitOnTaxi("player") or(IsFalling and IsFalling()) then
+las=nil
+return
+end
+local sp=GetUnitSpeed("player") or 0
+local x,y=GetPlayerMapPosition("player")
+local lv=max(GetCurrentMapDungeonLevel() or 1,1)
+local key=map.IMI..":"..lv
+if sp<=0 or(x==0 and y==0) then
+las=nil
+return
+end
+if las and las.k==key and abs(las.s-sp)<.01 and dt<.6 then
+local dx=x-las.x
+local dy=(y-las.y)*668/1002
+local seg=(dx*dx+dy*dy) ^ .5
+if seg>.002 then
+local t=smp[key] or {}
+smp[key]=t
+tinsert(t,sp*dt/seg)
+if #t>60 then
+tremove(t,1)
+end
+if #t>=12 then
+local c={}
+for i=1,#t do
+c[i]=t[i]
+end
+sort(c)
+local v=c[floor(#c*.25)+1]
+NxData.NXInSc=NxData.NXInSc or {}
+NxData.NXInSc[key]=v
+NxData.NXInSc[map.IMI]=NxData.NXInSc[map.IMI] or v
+end
+end
+end
+las={k=key,x=x,y=y,s=sp}
+end)
+if not ok and Nx.DLog then
+Nx.DLog("Instance scale",tostring(err),tostring(err))
+end
+end)
 end
