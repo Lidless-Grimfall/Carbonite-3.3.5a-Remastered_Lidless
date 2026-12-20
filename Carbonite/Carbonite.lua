@@ -10660,6 +10660,10 @@ end
 end
 function Nx.Map:SRM(id)
 if self:IIM(id) then
+local ok,err=pcall(self.LIM,self,id)
+if not ok and Nx.DLog then
+Nx.DLog("Instance map",tostring(id),"Instance map "..tostring(id)..": "..tostring(err))
+end
 self:SIM(id)
 else
 self:SIM()
@@ -19396,7 +19400,7 @@ self:SIM(nil)
 else
 local atl=getglobal("AtlasMaps")
 if not(Nx.Map.InI1[maI] or atl) then
-UIErrorsFrame:AddMessage("Non WotLK instance maps require the Atlas addon be installed",1,.1,.1,1)
+UIErrorsFrame:AddMessage("Enter this instance once to see its map here (or install the Atlas addon)",1,.1,.1,1)
 return
 end
 self:SIM(maI)
@@ -27131,4 +27135,40 @@ Nx.DLog("Map center",tostring(err),tostring(err))
 end
 self:CeM()
 end
+end
+setmetatable(Nx.Map.InI1,{__index=function(t,k)
+local d=NxData and NxData.NXInMap
+return d and d[k]
+end})
+function Nx.Map:LIM(rid)
+if not self:IIM(rid) or rawget(Nx.Map.InI1,rid) then
+return
+end
+local d=NxData.NXInMap
+if d and d[rid] then
+return
+end
+if WorldMapFrame:IsShown() then
+return
+end
+SetMapToCurrentZone()
+local fil=GetMapInfo()
+local nl=GetNumDungeonMapLevels() or 0
+if not fil or fil=="" or nl<1 then
+return
+end
+if DungeonUsesTerrainMap and DungeonUsesTerrainMap() then
+return
+end
+local t={}
+for lv=1,nl do
+tinsert(t,0)
+tinsert(t,-(lv-1)*100)
+tinsert(t,fil.."\\"..fil..lv.."_")
+end
+if not d then
+d={}
+NxData.NXInMap=d
+end
+d[rid]=t
 end
