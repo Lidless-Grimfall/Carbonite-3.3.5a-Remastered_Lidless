@@ -27219,8 +27219,15 @@ end
 if not(inI(x1,y1) and inI(x2,y2)) then
 return 4.575
 end
+local lvl=max(GetCurrentMapDungeonLevel() or 1,1)
+local inf=Nx.Map.InI1[maI]
+local fil=inf and type(inf[3])=="string" and strmatch(inf[3],"^([^\\]+)")
+local dw=fil and Nx.Map.DMW[strlower(fil)]
+local wy=dw and(dw[lvl] or dw[1])
+if not wy then
 local d=NxData and NxData.NXInSc
-local wy=d and(d[maI..":"..max(GetCurrentMapDungeonLevel() or 1,1)] or d[maI]) or 500
+wy=d and(d[maI..":"..lvl] or d[maI]) or 500
+end
 return wy/w
 end
 do
@@ -27526,3 +27533,4 @@ q[a[2]]=strsub(o,1,strbyte(o,1)-35+1)..a[3]
 end
 end
 Nx.QIBA=nil
+Nx.Map.DMW={["ahnqiraj"]={[1]=2777.5,[2]=977.6,[3]=577.6},["ahnkahet"]={[1]=972.4},["auchenaicrypts"]={[1]=742.5,[2]=817.5},["azjolnerub"]={[1]=753.0,[2]=293.0,[3]=367.5},["blacktemple"]={[1]=1252.2,[2]=975.0,[3]=1005.0,[4]=440.0,[5]=670.0,[6]=705.0,[7]=355.0},["blackfathomdeeps"]={[1]=884.2,[2]=884.2,[3]=284.2},["blackrockdepths"]={[1]=1407.1,[2]=1507.1},["blackrockspire"]={[1]=886.8,[2]=886.8,[3]=886.8,[4]=886.8,[5]=886.8,[6]=886.8,[7]=886.8},["blackwinglair"]={[1]=499.4,[2]=649.4,[3]=649.4,[4]=649.4},["cotstratholme"]={[1]=1125.3},["coilfangreservoir"]={[1]=1575.0},["deepruntram"]={[1]=312.0,[2]=309.0},["diremaul"]={[1]=1275.0,[2]=525.0,[3]=487.5,[4]=750.0,[5]=800.0,[6]=975.0},["draktharonkeep"]={[1]=619.9,[2]=619.9},["gnomeregan"]={[1]=769.7,[2]=769.7,[3]=869.7,[4]=869.7},["gruulslair"]={[1]=525.0},["gundrak"]={[1]=905.0},["hallsoflightning"]={[1]=566.2,[2]=708.2},["hallsofreflection"]={[1]=879.0},["hellfireramparts"]={[1]=694.6},["icecrowncitadel"]={[1]=1355.5,[2]=1067.0,[3]=195.5,[4]=773.7,[5]=1148.7,[6]=373.7,[7]=293.3,[8]=247.9},["karazhan"]={[1]=550.0,[2]=257.9,[3]=345.1,[4]=520.0,[5]=234.1,[6]=581.5,[7]=191.5,[8]=139.4,[9]=760.0,[10]=450.2,[11]=271.1,[12]=595.0,[13]=529.0,[14]=245.2,[15]=211.1,[16]=101.2,[17]=341.2},["magistersterrace"]={[1]=530.3,[2]=530.3},["magtheridonslair"]={[1]=556.0},["manatombs"]={[1]=823.3},["maraudon"]={[1]=975.0,[2]=1637.5},["moltencore"]={[1]=1264.8},["naxxramas"]={[1]=1093.8,[2]=1093.8,[3]=1200.0,[4]=1200.3,[5]=2069.8,[6]=655.9},["nexus80"]={[1]=514.7,[2]=664.7,[3]=514.7,[4]=294.7},["onyxiaslair"]={[1]=483.1},["ragefire"]={[1]=738.9},["razorfendowns"]={[1]=709.0},["razorfenkraul"]={[1]=736.4},["scarletmonastery"]={[1]=620.0,[2]=320.2,[3]=612.7,[4]=703.3},["scholomance"]={[1]=320.0,[2]=440.0,[3]=410.1,[4]=531.0},["sethekkhalls"]={[1]=703.5,[2]=703.5},["shadowlabyrinth"]={[1]=841.5},["shadowfangkeep"]={[1]=352.4,[2]=212.4,[3]=152.4,[4]=152.4,[5]=152.4,[6]=198.4,[7]=272.4},["stratholme"]={[1]=705.7,[2]=1005.7},["sunwellplateau"]={[1]=465.0},["tempestkeep"]={[1]=1575.0},["thearcatraz"]={[1]=689.7,[2]=546.0,[3]=636.7},["theargentcoliseum"]={[1]=370.0,[2]=740.0},["thebloodfurnace"]={[1]=1003.5},["thebotanica"]={[1]=757.4},["thedeadmines"]={[1]=559.3,[2]=499.3},["theeyeofeternity"]={[1]=430.1},["theforgeofsouls"]={[1]=1448.1},["themechanar"]={[1]=676.2,[2]=676.2},["thenexus"]={[1]=1101.3},["theshatteredhalls"]={[1]=1063.7},["theslavepens"]={[1]=890.1},["thesteamvault"]={[1]=876.8,[2]=876.8},["thestockade"]={[1]=378.2},["thetempleofatalhakkar"]={[1]=695.0,[2]=248.2,[3]=556.2},["theunderbog"]={[1]=894.9},["uldaman"]={[1]=893.7,[2]=492.6},["ulduar"]={[1]=669.5,[2]=1328.5,[3]=910.5,[4]=1569.5,[5]=619.5},["ulduar77"]={[1]=920.2},["utgardekeep"]={[1]=734.6,[2]=481.1,[3]=736.6},["utgardepinnacle"]={[1]=548.9,[2]=756.2},["vaultofarchavon"]={[1]=1398.3},["violethold"]={[1]=256.2},["wailingcaverns"]={[1]=936.5}}
