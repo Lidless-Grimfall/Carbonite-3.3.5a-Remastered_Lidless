@@ -18304,7 +18304,7 @@ if d and d>0 then
 x=cur["OX"..n]
 end
 end
-if x then
+if x and not(inI and maI~=inI) then
 local y=cur["OY"..n]
 local f=map:GeI1(4)
 local sz=nav
