@@ -6149,6 +6149,9 @@ map:GMO(this.NXData,typ)
 elseif i==9 then
 Nx.Que:IOMD(this)
 end
+else
+this=map.Frm
+map:OMD(but)
 end
 else
 this=map.Frm
