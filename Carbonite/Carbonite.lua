@@ -27174,6 +27174,11 @@ SetMapToCurrentZone()
 local fil=GetMapInfo()
 local nl=GetNumDungeonMapLevels() or 0
 if not fil or fil=="" or nl<1 then
+Nx.DMHint=Nx.DMHint or {}
+if not Nx.DMHint[rid] then
+Nx.DMHint[rid]=true
+Nx.prt("|cffff8000This game client has no map for this instance.|r To add the Classic/TBC dungeon maps, close the game and run Interface\\AddOns\\Carbonite\\Tools\\Install-DungeonMaps.bat")
+end
 return
 end
 if DungeonUsesTerrainMap and DungeonUsesTerrainMap() then
