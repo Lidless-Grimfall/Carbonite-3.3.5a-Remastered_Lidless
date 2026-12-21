@@ -26185,6 +26185,13 @@ end
 function Nx.Map:GCMI()
 local con1=GetCurrentMapContinent()
 local zon=GetCurrentMapZone()
+if con1>0 and zon==0 and not WorldMapFrame:IsShown() and not IsInInstance() then
+local rid=self:GRMI()
+if rid and not self:IIM(rid) and self.MWI[rid] and self.MWI[rid].Con==con1 and(self.MWI[rid].Zon or 0)>0 then
+SetMapZoom(con1,self.MWI[rid].Zon)
+zon=GetCurrentMapZone()
+end
+end
 if con1<=0 or con1>self.CoC then
 if con1==-1 and(self.MaI or 0)>11000 then
 return self.MaI
