@@ -15765,6 +15765,10 @@ end
 function Nx.Map:GRMI()
 local zNa=GetRealZoneText()
 local maI=Nx.MNTI1[zNa] or 9000
+if self:IIM(maI) and not IsInInstance() then
+local w=self.MWI[maI]
+maI=w and w.EMI or maI
+end
 local suT1=self.MSN[zNa]
 if suT1 then
 if suT1[GetSubZoneText()] then
