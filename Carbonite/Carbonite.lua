@@ -25183,7 +25183,10 @@ Nx.NTMI=self.NTMI
 Nx.MOTMI={}
 self.MaN={{GetMapZones(1)},{GetMapZones(2)},{GetMapZones(3)},{},{},}
 self.MaN[4]={GetMapZones(4)}
+self.MaN[5]={}
+if select(5,GetMapContinents())~="Rift" then
 self.MaN[5]={GetMapZones(5)}
+end
 tinsert(self.MaN[2],NXlMapNames["Plaguelands: The Scarlet Enclave"] or "Plaguelands: The Scarlet Enclave")
 local BGN={}
 self.MaN[9]=BGN
