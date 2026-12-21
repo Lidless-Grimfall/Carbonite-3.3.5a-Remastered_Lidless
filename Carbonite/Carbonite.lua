@@ -22079,7 +22079,8 @@ local sca=min(dx,dy)*.5
 dx=self.MaW/dtx
 dy=self.MaH/dty
 sca=min(min(dx,dy),sca)
-sca=max(min(sca,self.LOp.NXAutoScaleMax),self.LOp.NXAutoScaleMin)
+local k=self.IMI and self:YPU(self.PlX,self.PlY,miX,miY)/4.575 or 1
+sca=max(min(sca,self.LOp.NXAutoScaleMax*k),self.LOp.NXAutoScaleMin*k)
 self:Mov(mX,mY,sca,60)
 end
 end
