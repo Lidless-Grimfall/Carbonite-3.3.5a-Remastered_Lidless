@@ -25289,9 +25289,10 @@ CZ2I[n][0]=n*1000
 end
 for _,ci in ipairs(coN2) do
 for mi,maN in pairs(self.MaN[ci]) do
-Nx.MNTI1[maN]=self.CZ2I[ci][mi]
-if Nx.MNTI1[maN] then
-Nx.MITN[Nx.MNTI1[maN]]=maN
+local id=self.CZ2I[ci][mi]
+if id then
+Nx.MNTI1[maN]=id
+Nx.MITN[id]=maN
 end
 end
 end
