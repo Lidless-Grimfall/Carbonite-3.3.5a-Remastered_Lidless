@@ -11840,6 +11840,7 @@ end
 local ite=shM:AdI1(0,"Quests My level minus",fQL,m)
 ite:SeS2(gop,0,80,1,"QMapQuestGiversLowLevel")
 shM:AdI1(0,"Reset Hidden Quest Givers",function() Nx.QGReset() end,m)
+shM:AdI1(0,"Clear Boss Kills",function() Nx.BKClr(true) Nx.prt("Boss kills cleared") end,m)
 local ite=shM:AdI1(0,"Quests My level plus",fQL,m)
 ite:SeS2(gop,0,10,1,"QMapQuestGiversHighLevel")
 local v=Nx.ChO["QMapShowQuestGivers3"] or 1
@@ -22272,6 +22273,12 @@ Nx.Fav:UpI()
 self:UpI(self.KiS)
 self.Lev=self.Lev-2
 Nx.Que:UpI(self)
+if self.IMI and Nx.IBos then
+local ok,err=pcall(Nx.Map.DrB,self)
+if not ok and Nx.DLog then
+Nx.DLog("Boss icons",tostring(err),tostring(err))
+end
+end
 self.Lev=self.Lev+7
 local fX,fY,fTo
 local flN=GetNumBattlefieldFlagPositions()
@@ -27567,3 +27574,134 @@ end
 end
 Nx.QIBA=nil
 Nx.Map.DMW={["ahnqiraj"]={[1]=2777.5,[2]=977.6,[3]=577.6},["ahnkahet"]={[1]=972.4},["auchenaicrypts"]={[1]=742.5,[2]=817.5},["azjolnerub"]={[1]=753.0,[2]=293.0,[3]=367.5},["blacktemple"]={[1]=1252.2,[2]=975.0,[3]=1005.0,[4]=440.0,[5]=670.0,[6]=705.0,[7]=355.0},["blackfathomdeeps"]={[1]=884.2,[2]=884.2,[3]=284.2},["blackrockdepths"]={[1]=1407.1,[2]=1507.1},["blackrockspire"]={[1]=886.8,[2]=886.8,[3]=886.8,[4]=886.8,[5]=886.8,[6]=886.8,[7]=886.8},["blackwinglair"]={[1]=499.4,[2]=649.4,[3]=649.4,[4]=649.4},["cotstratholme"]={[1]=1125.3},["coilfangreservoir"]={[1]=1575.0},["deepruntram"]={[1]=312.0,[2]=309.0},["diremaul"]={[1]=1275.0,[2]=525.0,[3]=487.5,[4]=750.0,[5]=800.0,[6]=975.0},["draktharonkeep"]={[1]=619.9,[2]=619.9},["gnomeregan"]={[1]=769.7,[2]=769.7,[3]=869.7,[4]=869.7},["gruulslair"]={[1]=525.0},["gundrak"]={[1]=905.0},["hallsoflightning"]={[1]=566.2,[2]=708.2},["hallsofreflection"]={[1]=879.0},["hellfireramparts"]={[1]=694.6},["icecrowncitadel"]={[1]=1355.5,[2]=1067.0,[3]=195.5,[4]=773.7,[5]=1148.7,[6]=373.7,[7]=293.3,[8]=247.9},["karazhan"]={[1]=550.0,[2]=257.9,[3]=345.1,[4]=520.0,[5]=234.1,[6]=581.5,[7]=191.5,[8]=139.4,[9]=760.0,[10]=450.2,[11]=271.1,[12]=595.0,[13]=529.0,[14]=245.2,[15]=211.1,[16]=101.2,[17]=341.2},["magistersterrace"]={[1]=530.3,[2]=530.3},["magtheridonslair"]={[1]=556.0},["manatombs"]={[1]=823.3},["maraudon"]={[1]=975.0,[2]=1637.5},["moltencore"]={[1]=1264.8},["naxxramas"]={[1]=1093.8,[2]=1093.8,[3]=1200.0,[4]=1200.3,[5]=2069.8,[6]=655.9},["nexus80"]={[1]=514.7,[2]=664.7,[3]=514.7,[4]=294.7},["onyxiaslair"]={[1]=483.1},["ragefire"]={[1]=738.9},["razorfendowns"]={[1]=709.0},["razorfenkraul"]={[1]=736.4},["scarletmonastery"]={[1]=620.0,[2]=320.2,[3]=612.7,[4]=703.3},["scholomance"]={[1]=320.0,[2]=440.0,[3]=410.1,[4]=531.0},["sethekkhalls"]={[1]=703.5,[2]=703.5},["shadowlabyrinth"]={[1]=841.5},["shadowfangkeep"]={[1]=352.4,[2]=212.4,[3]=152.4,[4]=152.4,[5]=152.4,[6]=198.4,[7]=272.4},["stratholme"]={[1]=705.7,[2]=1005.7},["sunwellplateau"]={[1]=465.0},["tempestkeep"]={[1]=1575.0},["thearcatraz"]={[1]=689.7,[2]=546.0,[3]=636.7},["theargentcoliseum"]={[1]=370.0,[2]=740.0},["thebloodfurnace"]={[1]=1003.5},["thebotanica"]={[1]=757.4},["thedeadmines"]={[1]=559.3,[2]=499.3},["theeyeofeternity"]={[1]=430.1},["theforgeofsouls"]={[1]=1448.1},["themechanar"]={[1]=676.2,[2]=676.2},["thenexus"]={[1]=1101.3},["theshatteredhalls"]={[1]=1063.7},["theslavepens"]={[1]=890.1},["thesteamvault"]={[1]=876.8,[2]=876.8},["thestockade"]={[1]=378.2},["thetempleofatalhakkar"]={[1]=695.0,[2]=248.2,[3]=556.2},["theunderbog"]={[1]=894.9},["uldaman"]={[1]=893.7,[2]=492.6},["ulduar"]={[1]=669.5,[2]=1328.5,[3]=910.5,[4]=1569.5,[5]=619.5},["ulduar77"]={[1]=920.2},["utgardekeep"]={[1]=734.6,[2]=481.1,[3]=736.6},["utgardepinnacle"]={[1]=548.9,[2]=756.2},["vaultofarchavon"]={[1]=1398.3},["violethold"]={[1]=256.2},["wailingcaverns"]={[1]=936.5}}
+function Nx.Map:DrB()
+local maI=self.IMI
+local inf=Nx.Map.InI1[maI]
+local fil=inf and type(inf[3])=="string" and strmatch(inf[3],"^([^\\]+)")
+local lst=fil and Nx.IBos[strlower(fil)]
+if not lst then
+return
+end
+local ki=Nx.BKGet()
+for _,b in ipairs(lst) do
+local wx,wy=self:GWP(maI,b[4],b[5]+(b[3]-1)*100)
+local f=self:GIS(4)
+if self:CFW(f,wx,wy,18,18,0) then
+f.tex:SetTexture("Interface\\TargetingFrame\\UI-TargetingFrame-Skull")
+if ki[b[1]] then
+f.tex:SetVertexColor(.45,.45,.45,.6)
+f.NxT=b[2].."\n|cff80ff80Killed|r"
+else
+f.tex:SetVertexColor(1,1,1,1)
+f.NxT=b[2]
+end
+end
+if ki[b[1]] then
+local f2=self:GIS(4)
+if self:CFW(f2,wx+.0001,wy,12,12,0) then
+f2.tex:SetTexture("Interface\\RAIDFRAME\\ReadyCheck-Ready")
+f2.tex:SetVertexColor(1,1,1,1)
+f2.NxT=b[2].."\n|cff80ff80Killed|r"
+end
+end
+end
+end
+function Nx.BKGet()
+local d=NxCData and NxCData.NXBossK
+if type(d)~="table" then
+return {}
+end
+local now=time()
+for k,v in pairs(d) do
+if v.E and v.E<now then
+d[k]=nil
+end
+end
+local z=GetRealZoneText()
+return d[z] and d[z].K or {}
+end
+function Nx.BKClr(all)
+local d=NxCData and NxCData.NXBossK
+if type(d)~="table" then
+return
+end
+for k,v in pairs(d) do
+if all or not v.E then
+d[k]=nil
+end
+end
+end
+function Nx.BKKill(id)
+if not NxCData or not Nx.IBos then
+return
+end
+id=Nx.IBosA and Nx.IBosA[id] or id
+local isB
+for _,l in pairs(Nx.IBos) do
+for _,b in ipairs(l) do
+if b[1]==id then
+isB=true
+break
+end
+end
+if isB then
+break
+end
+end
+if not isB then
+return
+end
+local d=NxCData.NXBossK
+if type(d)~="table" then
+d={}
+NxCData.NXBossK=d
+end
+local z=GetRealZoneText()
+local e=d[z] or {K={}}
+d[z]=e
+e.K[id]=true
+for i=1,GetNumSavedInstances() do
+local nam,_,res=GetSavedInstanceInfo(i)
+if nam==z and res and res>0 then
+e.E=time()+res
+end
+end
+end
+do
+local f=CreateFrame("Frame")
+f:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+f:RegisterEvent("CHAT_MSG_SYSTEM")
+f:RegisterEvent("PARTY_MEMBERS_CHANGED")
+f:RegisterEvent("RAID_ROSTER_UPDATE")
+local grp
+f:SetScript("OnEvent",function(self,eve,...)
+local ok,err=pcall(function(...)
+if eve=="COMBAT_LOG_EVENT_UNFILTERED" then
+local _,sub,_,_,_,dG=...
+if sub=="UNIT_DIED" and type(dG)=="string" and #dG>=12 and(strsub(dG,3,5)=="F13" or strsub(dG,3,5)=="F15") then
+local id=tonumber(strsub(dG,7,12),16)
+if id and id>0 then
+Nx.BKKill(id)
+end
+end
+elseif eve=="CHAT_MSG_SYSTEM" then
+local msg=...
+if INSTANCE_RESET_SUCCESS and type(msg)=="string" then
+local pat="^"..gsub(INSTANCE_RESET_SUCCESS,"%%s",".+").."$"
+if strfind(msg,pat) then
+Nx.BKClr()
+end
+end
+else
+local g=GetNumPartyMembers()>0 or GetNumRaidMembers()>0
+if grp and not g then
+Nx.BKClr()
+end
+grp=g
+end
+end,...)
+if not ok and Nx.DLog then
+Nx.DLog("Boss kills",tostring(err),tostring(err))
+end
+end)
+end
