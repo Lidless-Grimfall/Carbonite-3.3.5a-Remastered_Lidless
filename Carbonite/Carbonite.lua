@@ -25184,8 +25184,24 @@ Nx.MOTMI={}
 self.MaN={{GetMapZones(1)},{GetMapZones(2)},{GetMapZones(3)},{},{},}
 self.MaN[4]={GetMapZones(4)}
 self.MaN[5]={}
-if select(5,GetMapContinents())~="Rift" then
-self.MaN[5]={GetMapZones(5)}
+do
+local z5={GetMapZones(5)}
+local kn=false
+for n=1,999 do
+local w=woI[5000+n]
+if not w then
+break
+end
+local ln=NXlMapNames[w.Nam] or w.Nam
+for _,nm in ipairs(z5) do
+if nm==ln then
+kn=true
+end
+end
+end
+if kn then
+self.MaN[5]=z5
+end
 end
 tinsert(self.MaN[2],NXlMapNames["Plaguelands: The Scarlet Enclave"] or "Plaguelands: The Scarlet Enclave")
 local BGN={}
