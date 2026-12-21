@@ -6148,6 +6148,8 @@ elseif i==3 then
 map:GMO(this.NXData,typ)
 elseif i==9 then
 Nx.Que:IOMD(this)
+elseif i==4 then
+Nx.Map.BMO(map,this.NXData)
 end
 else
 this=map.Frm
@@ -27589,7 +27591,10 @@ local ki=Nx.BKGet()
 for _,b in ipairs(lst) do
 local wx,wy=self:GWP(maI,b[4],b[5]+(b[3]-1)*100)
 local f=self:GIS(4)
+local bd={M=self,X=wx,Y=wy,I=b[1],N=b[2]}
 if self:CFW(f,wx,wy,18,18,0) then
+f.NXType=4000
+f.NXData=bd
 f.tex:SetTexture("Interface\\TargetingFrame\\UI-TargetingFrame-Skull")
 if ki[b[1]] then
 f.tex:SetVertexColor(.45,.45,.45,.6)
@@ -27602,6 +27607,8 @@ end
 if ki[b[1]] then
 local f2=self:GIS(4)
 if self:CFW(f2,wx+.0001,wy,12,12,0) then
+f2.NXType=4000
+f2.NXData=bd
 f2.tex:SetTexture("Interface\\RAIDFRAME\\ReadyCheck-Ready")
 f2.tex:SetVertexColor(1,1,1,1)
 f2.NxT=b[2].."\n|cff80ff80Killed|r"
@@ -27654,6 +27661,12 @@ end
 if not isB then
 return
 end
+Nx.BKSet(id,true)
+end
+function Nx.BKSet(id,val)
+if not NxCData then
+return
+end
 local d=NxCData.NXBossK
 if type(d)~="table" then
 d={}
@@ -27662,7 +27675,7 @@ end
 local z=GetRealZoneText()
 local e=d[z] or {K={}}
 d[z]=e
-e.K[id]=true
+e.K[id]=val or nil
 for i=1,GetNumSavedInstances() do
 local nam,_,res=GetSavedInstanceInfo(i)
 if nam==z and res and res>0 then
@@ -27707,4 +27720,29 @@ if not ok and Nx.DLog then
 Nx.DLog("Boss kills",tostring(err),tostring(err))
 end
 end)
+end
+function Nx.Map.BMO(map,bd)
+if not bd then
+return
+end
+Nx.BMD=bd
+if not Nx.BMen then
+local m=Nx.Men:Cre(map.Frm)
+Nx.BMen=m
+m:AdI1(0,"Goto",function()
+local d=Nx.BMD
+if d then
+Nx.Que.Wat:CAT()
+d.M:SeT3("Goto",d.X,d.Y,d.X,d.Y,false,0,d.N)
+end
+end)
+Nx.BMIK=m:AdI1(0,"Mark as killed",function()
+local d=Nx.BMD
+if d then
+Nx.BKSet(d.I,not Nx.BKGet()[d.I])
+end
+end)
+end
+Nx.BMIK:SetText(Nx.BKGet()[bd.I] and "Mark as alive" or "Mark as killed")
+Nx.BMen:Ope()
 end
