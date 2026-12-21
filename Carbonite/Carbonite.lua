@@ -18144,6 +18144,13 @@ Nx.Tim:PrS("Quest UpdateIcons")
 local Nx=Nx
 local Que=Nx.Que
 local Map=Nx.Map
+local inI=map.MaI and Map:IIM(map.MaI) and Map.InI1[map.MaI] and map.MaI
+local function gwp(m,x,y)
+if inI and m~=inI then
+return -99999,-99999
+end
+return map:GWP(m,x,y)
+end
 local qLC=Que.QLC1
 local ptS=4*map.ScD
 local nav=Que.Map.INS*16
@@ -18168,7 +18175,7 @@ local obj=q[3] or q[2]
 local enN,zon,x,y=Que:GOP(q,obj)
 local maI=Map.NTMI[zon]
 if maI then
-local wx,wy=map:GWP(maI,x,y)
+local wx,wy=gwp(maI,x,y)
 local dai=Que.DaI[cur.QId] or Que.DDI[cur.QId]
 local f=map:GIS(dai and 5 or 6)
 if map:CFW(f,wx,wy,nav,nav,0) then
@@ -18213,7 +18220,7 @@ if not(cur and(cur.QI>0 or cur.Par)) then
 local stN1,zon,x,y=Que:GOP(que,que[2])
 local maI=Map.NTMI[zon]
 if maI then
-local wx,wy=map:GWP(maI,x,y)
+local wx,wy=gwp(maI,x,y)
 local f=map:GIS(4)
 if map:CFW(f,wx,wy,nav,nav,0) then
 f.NxT=format("%s\nStart: %s (%.1f %.1f)",qna,stN1,x,y)
@@ -18265,7 +18272,7 @@ sz=map:GWZS(maI)/10.02*ptS
 end
 for loN1=loc,loc+cnt*4-1,4 do
 local x,y=Que:ULPO(obj,loN1)
-local wx,wy=map:GWP(maI,x,y)
+local wx,wy=gwp(maI,x,y)
 local f=map:GIS(4)
 if map:CFW(f,wx,wy,sz,sz,0) then
 f.NXType=9000+n
@@ -18326,7 +18333,7 @@ if lo1=="" then
 break
 end
 local x,y,w,h=Que:ULR(lo1)
-local wx,wy=map:GWP(maI,x,y)
+local wx,wy=gwp(maI,x,y)
 local f=map:GIS(hov and 1)
 if map:CFTL(f,wx,wy,w*sca,h*sca,0) then
 f.NXType=9000+n
