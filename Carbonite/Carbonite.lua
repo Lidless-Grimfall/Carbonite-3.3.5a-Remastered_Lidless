@@ -22281,6 +22281,12 @@ self.Gui:UZPOII()
 Nx.Fav:UpI()
 self:UpI(self.KiS)
 self.Lev=self.Lev-2
+if Nx.Map.MDun then
+local ok,err=pcall(Nx.Map.DrMD,self)
+if not ok and Nx.DLog then
+Nx.DLog("Cave maps",tostring(err),tostring(err))
+end
+end
 Nx.Que:UpI(self)
 if self.IMI and Nx.IBos then
 local ok,err=pcall(Nx.Map.DrB,self)
@@ -27756,4 +27762,55 @@ end)
 end
 Nx.BMIK:SetText(Nx.BKGet()[bd.I] and "Mark as alive" or "Mark as killed")
 Nx.BMen:Ope()
+end
+-- Cave, mine and starting area maps of the WDM "Caverns and Mines" patch (patch-<lang>-N.MPQ):
+-- parent zone, area name, texture folder, bounds in parent zone percent.
+Nx.Map.MDun={{"Azuremyst Isle","Stillpine Hold","StillpineHold3_",42.929,7.936,54.597,19.601},{"Azuremyst Isle","Tides' Hollow","TidesHollow2_",21.347,68.012,30.559,77.222},{"Badlands","Uldaman","Uldaman18_",26.918,3.945,49.531,26.558},{"Burning Steppes","Blackrock Mountain","BlackrockMountain14_",16.885,15.048,41.209,39.381},{"Coldridge Valley","Frostmane Hovel","FrostmaneHovel9_",48.821,75.056,76.449,102.653},{"Desolace","Maraudon","MaraudonOutside21_",25.531,56.776,38.877,70.118},{"Dun Morogh","Coldridge Pass","ColdridgePass6_",31.616,65.267,38.316,71.967},{"Dun Morogh","Coldridge Valley","ColdridgeValley",16.709,63.515,36.294,83.122},{"Dun Morogh","Frostmane Hold","FrostmaneHold8_",19.371,48.966,26.313,56.104},{"Dun Morogh","Gnomeregan","GnomereganEntrance10_",14.602,26.979,29.434,41.209},{"Dun Morogh","Gol'Bolar Quarry","GolBolarQuarry11_",67.92,49.028,75.514,56.622},{"Dun Morogh","The Grizzled Den","TheGrizzledDen7_",35.926,43.734,46.19,53.997},{"Durotar","Burning Blade Coven","BurningBladeCoven8_",41.683,51.144,46.714,56.175},{"Durotar","Dustwind Cave","DustwindCave19_",50.307,23.747,55.187,28.626},{"Durotar","Skull Rock","SkullRock12_",50.43,6.463,55.537,11.57},{"Durotar","Tiragarde Keep","TiragardeKeep10_",58.44,57.069,60.804,59.433},{"Durotar","Valley of Trials","ValleyofTrialsStart",31.757,51.3,57.289,76.832},{"Elwynn Forest","Echo Ridge Mine","EchoRidgeMine3_",45.016,24.212,53.054,32.248},{"Elwynn Forest","Fargodeep Mine","Fargodeepmine1_",36.12,76.058,43.035,82.97},{"Elwynn Forest","Jasperlode Mine","JasperlodeMine19_",57.084,45.167,66.397,54.477},{"Elwynn Forest","Northshire Valley","Northshire",38.836,27.273,66.747,55.176},{"Ghostlands","Amani Catacombs","AmaniCatacombs1_",57.475,25.303,66.566,34.394},{"Mulgore","Camp Narache","CampNaracheStart",35.32,67.275,69.708,101.642},{"Mulgore","Palemane Rock","PalemaneRock6_",28.572,58.114,35.385,64.927},{"Mulgore","The Venture Co. Mine","TheVentureCoMine7_",55.784,33.959,70.208,48.382},{"Orgrimmar","Orgrimmar","Ogrimmar1_",34.462,36.519,60.278,62.325},{"Silithus","Twilight's Run","TwilightsRun13_",68.218,9.686,75.467,16.933},{"Tanaris","Caverns of Time","CavernsofTime17_",57.174,45.235,73.225,61.286},{"Tanaris","The Gaping Chasm","TheGapingChasm16_",49.185,65.761,62.011,78.587},{"Tanaris","The Noxious Lair","TheNoxiousLair15_",28.569,38.37,39.438,49.239},{"Teldrassil","Ban'ethil Barrow Den","BanethilBarrowden4_",41.825,57.446,46.342,61.964},{"Teldrassil","Fel Rock","FelRock3_",50.372,47.722,55.864,53.214},{"Teldrassil","Shadowglen","ShadowglenStart",45.622,23.511,74.1,51.995},{"Teldrassil","Shadowthread Cave","ShadowthreadCave2_",52.529,23.462,61.956,32.891},{"The Barrens","Wailing Caverns","WailingCavernsBarrens20_",44.659,31.119,50.284,36.744},{"Tirisfal Glades","Deathknell","DeathknellStart",19.594,52.006,43.707,76.141},{"Tirisfal Glades","Night Web's Hollow","NightWebsHollow12_",22.425,56.902,27.294,61.77},{"Un'Goro Crater","The Slithering Scar","TheSlitheringScar14_",41.002,79.595,51.34,89.932},{"Westfall","Gold Coast Quarry","GoldCoastQuarry4_",26.298,44.143,33.798,51.643},{"Westfall","Jangolode Mine","JangolodeMine5_",41.319,17.086,49.233,25.0}}
+do
+local has={}
+local tst
+local function norm(t)
+t=strlower(t or "")
+return(gsub(t,"^the ",""))
+end
+function Nx.Map:MDHas(tex)
+local h=has[tex]
+if h==nil then
+tst=tst or UIParent:CreateTexture()
+h=tst:SetTexture("Interface\\WorldMap\\"..tex.."\\"..tex.."1") and true or false
+has[tex]=h
+end
+return h
+end
+function Nx.Map:DrMD()
+if self.InI then
+return
+end
+local rid=self.RMI
+if not rid or not self.PRZX then
+return
+end
+local z1,z2,z3=norm(GetRealZoneText()),norm(GetZoneText()),norm(GetSubZoneText())
+local px,py=self.PRZX,self.PRZY
+for _,d in ipairs(Nx.Map.MDun) do
+if Nx.MNTI1[d[1]]==rid and px>=d[4] and px<=d[6] and py>=d[5] and py<=d[7] then
+local a=norm(d[2])
+if(a==z1 or a==z2 or a==z3) and self:MDHas(d[3]) then
+local wx1,wy1=self:GWP(rid,d[4],d[5])
+local wx2,wy2=self:GWP(rid,d[6],d[7])
+local w,h=wx2-wx1,wy2-wy1
+local path="Interface\\WorldMap\\"..d[3].."\\"..d[3]
+for i=1,12 do
+local col=(i-1)%4
+local row=floor((i-1)/4)
+local f=self:GIS(-1)
+if self:CFTL(f,wx1+w*col*256/1002,wy1+h*row*256/668,w*256/1002,h*256/668) then
+f.tex:SetTexture(path..i)
+end
+end
+return
+end
+end
+end
+end
 end

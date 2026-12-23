@@ -1,31 +1,34 @@
 # Install-DungeonMaps.ps1 - part of Carbonite (Grimfall fork)
 #
-# Installs, updates or removes the WDM dungeon map patch (Classic and TBC dungeon maps
-# for the 3.3.5a client) in the game folder this Carbonite copy belongs to.
+# Installs, updates or removes the WDM map patches in the game folder this Carbonite copy belongs to:
+#   M = dungeon maps (Classic and TBC instances)          Data\<lang>\patch-<lang>-M.MPQ  (stable)
+#   N = caves, mines and starting areas ("Caverns and Mines", needs M)  patch-<lang>-N.MPQ  (beta)
 # The patch is downloaded from its official release page:
 #   https://github.com/Trimitor/WDM-patch  (by Trimitor)
-# Nothing in the game is changed except one file: Data\<lang>\patch-<lang>-M.MPQ
+# Nothing else in the game is changed.
 #
 # Usage: double click Install-DungeonMaps.bat, or
-#   powershell -ExecutionPolicy Bypass -File Install-DungeonMaps.ps1 [-Action Install|Update|Remove|Status]
+#   powershell -ExecutionPolicy Bypass -File Install-DungeonMaps.ps1 [-Action Install|Update|Remove|Status] [-Patch M|N]
 
 param(
     [ValidateSet("Menu", "Install", "Update", "Remove", "Status")]
-    [string]$Action = "Menu"
+    [string]$Action = "Menu",
+    [ValidateSet("M", "N")]
+    [string]$Patch = "M"
 )
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Repo      = "Trimitor/WDM-patch"
-$ApiLatest = "https://api.github.com/repos/$Repo/releases/latest"
+$ApiReleases = "https://api.github.com/repos/$Repo/releases"
+$BetaFallbackTag = "2.4.5-beta"
 $UserAgent = "Carbonite-DungeonMaps-Installer"
 
 # --- Locate the game folder from this script's location: <game>\Interface\AddOns\Carbonite\Tools
 $ToolsDir = $PSScriptRoot
 $GameDir  = (Resolve-Path (Join-Path $ToolsDir "..\..\..\..")).Path
 $DataDir  = Join-Path $GameDir "Data"
-$StateFile = Join-Path $ToolsDir "DungeonMaps.installed.txt"
 
 function Say($text, $color = "Gray") { Write-Host $text -ForegroundColor $color }
 
@@ -46,9 +49,16 @@ $LangDir = Get-ChildItem $DataDir -Directory | Where-Object {
     Test-Path (Join-Path $_.FullName ("locale-" + $_.Name + ".MPQ"))
 } | Select-Object -First 1
 if (-not $LangDir) { Stop-WithError "Could not find the client language folder (for example Data\enUS)." }
-$Lang      = $LangDir.Name
-$PatchName = "patch-$Lang-M.MPQ"
-$PatchPath = Join-Path $LangDir.FullName $PatchName
+$Lang = $LangDir.Name
+
+function Set-Patch($p) {
+    $script:Patch     = $p
+    $script:PatchName = "patch-$Lang-$p.MPQ"
+    $script:PatchPath = Join-Path $LangDir.FullName $script:PatchName
+    $script:StateFile = Join-Path $ToolsDir ($(if ($p -eq "M") { "DungeonMaps" } else { "CaveMaps" }) + ".installed.txt")
+    $script:Title     = if ($p -eq "M") { "dungeon maps" } else { "cave and mine maps (beta)" }
+}
+Set-Patch $Patch
 
 function Read-State {
     if (Test-Path $StateFile) {
@@ -85,31 +95,45 @@ function Test-Writable($dir) {
 
 function Get-LatestRelease {
     try {
-        $rel = Invoke-RestMethod -Uri $ApiLatest -Headers @{ "User-Agent" = $UserAgent }
+        $all = Invoke-RestMethod -Uri $ApiReleases -Headers @{ "User-Agent" = $UserAgent }
     } catch {
-        # GitHub API not reachable (for example rate limited): use the "latest" download link directly.
-        Say "GitHub release info not available ($($_.Exception.Message)); using the latest download link." Yellow
-        return [pscustomobject]@{ Tag = "latest"; Url = "https://github.com/$Repo/releases/latest/download/$PatchName"; Size = $null; Sha = $null; Updated = $null }
+        # GitHub API not reachable (for example rate limited): use a direct download link.
+        Say "GitHub release info not available ($($_.Exception.Message)); using the direct download link." Yellow
+        $url = if ($Patch -eq "M") { "https://github.com/$Repo/releases/latest/download/$PatchName" } else { "https://github.com/$Repo/releases/download/$BetaFallbackTag/$PatchName" }
+        return [pscustomobject]@{ Tag = "latest"; Url = $url; Size = $null; Sha = $null; Updated = $null }
     }
-    $asset = $rel.assets | Where-Object { $_.name -eq $PatchName } | Select-Object -First 1
-    if (-not $asset) { Stop-WithError "The latest WDM release ($($rel.tag_name)) has no $PatchName for language $Lang." }
+    # Newest release that has this file (the M patch is in stable releases, the N patch in pre-releases).
+    $rel = $null; $asset = $null
+    foreach ($r in $all) {
+        if ($Patch -eq "M" -and $r.prerelease) { continue }
+        $a = $r.assets | Where-Object { $_.name -eq $PatchName } | Select-Object -First 1
+        if ($a) { $rel = $r; $asset = $a; break }
+    }
+    if (-not $asset) { Stop-WithError "No WDM release has $PatchName for language $Lang." }
     $sha = $null
     if ($asset.PSObject.Properties.Name -contains "digest" -and $asset.digest -match "^sha256:(.+)$") { $sha = $Matches[1].ToLower() }
     return [pscustomobject]@{ Tag = $rel.tag_name; Url = $asset.browser_download_url; Size = [int64]$asset.size; Sha = $sha; Updated = $asset.updated_at }
+}
+
+function Show-One($p) {
+    $keep = $Patch
+    Set-Patch $p
+    if (Test-Path $PatchPath) {
+        $st = Read-State
+        $ver = if ($st -and $st.tag) { $st.tag } else { "unknown (not installed by this tool)" }
+        Say ("{0,-28}: installed, {1}  ({2})" -f $Title, $ver, $PatchName) Green
+    } else {
+        Say ("{0,-28}: not installed  ({1})" -f $Title, $PatchName) Yellow
+    }
+    Set-Patch $keep
 }
 
 function Show-Status {
     Say ""
     Say "Game folder : $GameDir"
     Say "Language    : $Lang"
-    Say "Patch file  : $PatchPath"
-    if (Test-Path $PatchPath) {
-        $st = Read-State
-        $ver = if ($st -and $st.tag) { $st.tag } else { "unknown (not installed by this tool)" }
-        Say "Installed   : yes, version $ver" Green
-    } else {
-        Say "Installed   : no" Yellow
-    }
+    Show-One "M"
+    Show-One "N"
     $custom = Test-CustomServerPatches
     if ($custom) {
         Say ""
@@ -124,7 +148,10 @@ function Install-Patch([switch]$UpdateOnly) {
 
     $exists = Test-Path $PatchPath
     $state  = Read-State
-    if ($UpdateOnly -and -not $exists) { Stop-WithError "The dungeon map patch is not installed yet. Use Install." }
+    if ($UpdateOnly -and -not $exists) { Stop-WithError "The $Title are not installed yet. Use Install." }
+    if ($Patch -eq "N" -and -not (Test-Path (Join-Path $LangDir.FullName "patch-$Lang-M.MPQ"))) {
+        Stop-WithError "The cave and mine maps need the dungeon maps (patch-$Lang-M.MPQ). Install those first."
+    }
     if ($exists -and -not $state) {
         Stop-WithError "$PatchName already exists but was not installed by this tool.`nIt may belong to something else, so it is left alone. Rename or remove it by hand if you want this tool to manage it."
     }
@@ -136,6 +163,10 @@ function Install-Patch([switch]$UpdateOnly) {
             Say "WARNING: this client has custom server patches ($(@($custom).Count) files like $($custom[0].Name))." Yellow
             Say "Such clients (for example Grimfall) usually ship their own dungeon maps. WDM would replace them" Yellow
             Say "with the classic layouts, which may not match the server's instances." Yellow
+            if ($Patch -eq "N") {
+                Say "The cave and mine patch also replaces the zone tables (AreaTable), which can break" Yellow
+                Say "custom zones of such servers. Not recommended there." Yellow
+            }
             $ans = Read-Host "Install anyway? (type YES to continue)"
             if ($ans -ne "YES") { Say "Cancelled."; return }
         }
@@ -182,12 +213,15 @@ function Install-Patch([switch]$UpdateOnly) {
 
     Say ""
     if ($exists) { Say "Updated to $($rel.Tag)." Green } else { Say "Installed $($rel.Tag)." Green }
-    Say "Start the game again (a /reload is not enough) to load the dungeon maps."
+    Say "Start the game again (a /reload is not enough) to load the $Title."
 }
 
 function Remove-Patch {
     if (Test-GameRunning) { Stop-WithError "The game is running. Close the game and the launcher first." }
-    if (-not (Test-Path $PatchPath)) { Say "The dungeon map patch is not installed."; return }
+    if (-not (Test-Path $PatchPath)) { Say "The $Title are not installed."; return }
+    if ($Patch -eq "M" -and (Test-Path (Join-Path $LangDir.FullName "patch-$Lang-N.MPQ"))) {
+        Stop-WithError "Remove the cave and mine maps first, they need the dungeon maps."
+    }
     if (-not (Read-State)) {
         Stop-WithError "$PatchName was not installed by this tool, so it is left alone. Remove it by hand if you are sure."
     }
@@ -196,7 +230,7 @@ function Remove-Patch {
     }
     Remove-Item $PatchPath -Force
     Remove-Item $StateFile -Force -ErrorAction SilentlyContinue
-    Say "Removed $PatchName. Start the game again to unload the dungeon maps." Green
+    Say "Removed $PatchName. Start the game again to unload the $Title." Green
 }
 
 switch ($Action) {
@@ -207,17 +241,21 @@ switch ($Action) {
     "Menu" {
         while ($true) {
             Clear-Host
-            Say "Carbonite - dungeon maps for Classic and TBC instances (WDM patch by Trimitor)" Cyan
+            Say "Carbonite - map patches for the 3.3.5a client (WDM patch by Trimitor)" Cyan
             Show-Status
-            Say "  1  Install"
-            Say "  2  Update"
-            Say "  3  Remove"
+            Say "  Dungeon maps (Classic and TBC instances):"
+            Say "    1  Install    2  Update    3  Remove"
+            Say "  Cave, mine and starting area maps (beta, needs the dungeon maps):"
+            Say "    4  Install    5  Update    6  Remove"
             Say "  Q  Quit"
             $c = Read-Host "Choose"
             switch ($c.ToUpper()) {
-                "1" { Install-Patch; Read-Host "Press Enter" | Out-Null }
-                "2" { Install-Patch -UpdateOnly; Read-Host "Press Enter" | Out-Null }
-                "3" { Remove-Patch; Read-Host "Press Enter" | Out-Null }
+                "1" { Set-Patch "M"; Install-Patch; Read-Host "Press Enter" | Out-Null }
+                "2" { Set-Patch "M"; Install-Patch -UpdateOnly; Read-Host "Press Enter" | Out-Null }
+                "3" { Set-Patch "M"; Remove-Patch; Read-Host "Press Enter" | Out-Null }
+                "4" { Set-Patch "N"; Install-Patch; Read-Host "Press Enter" | Out-Null }
+                "5" { Set-Patch "N"; Install-Patch -UpdateOnly; Read-Host "Press Enter" | Out-Null }
+                "6" { Set-Patch "N"; Remove-Patch; Read-Host "Press Enter" | Out-Null }
                 "Q" { exit 0 }
             }
         }
