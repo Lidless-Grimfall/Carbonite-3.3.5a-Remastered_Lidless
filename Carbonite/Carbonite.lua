@@ -126,8 +126,8 @@ Nx.GaR={["NXHerb"]={[47]=46,},["NXMine"]={[6]=9,[17]=20,[23]=22,[25]=24,[26]=24,
 Nx.But.TyD={["AAItem"]={Up="$INV_Misc_QuestionMark",Dn="$INV_Misc_QuestionMark",SiU=16,SiD=16,},["Chk"]={Ski=true,Boo=true,Up="But",Dn="ButChk",},["Close"]={Ski=true,Up="ButClose",Dn="ButClose",Tip="Close/Menu"
 },["CloseLock"]={Ski=true,Up="ButLock",Dn="ButLock",Tip="Close/Unlock"
 },["Color"]={Tip="Pick Color",SiU=22,SiD=22,},["Lock"]={Ski=true,Up="ButLock",Dn="ButLock",Tip="Unlock"
-},["Guide"]={Boo=true,Up="$INV_Misc_QuestionMark",Dn="$INV_Misc_QuestionMark",SiU=24,SiD=28,AlU=.7,AlD=1,},["Max"]={Tip="Maximize",Ski=true,Up="ButMax",Dn="ButMax",VRGBAU="ffffffff",},["MaxOn"]={Tip="Restore",Ski=true,Up="ButMax",Dn="ButMax",VRGBAU="7f7fffff",},["Min"]={Tip="Minimize",Boo=true,Ski=true,Up="ButWatchShow",Dn="ButWatchMini",VRGBAU="ffffff7f",VRGBAD="9f9fffff",},["MapAutoScale"]={Tip="Auto Scale",Boo=true,Ski=true,Up="But",Dn="ButChk",},["MapCombat"]={Up="$Ability_DualWield",SiU=22,SiD=22,},["MapEvents"]={Up="$INV_Misc_Note_03",SiU=22,SiD=22,},["MapFav"]={Up="$INV_Torch_Lit",SiU=22,SiD=22,},["MapGuide"]={Up="$INV_Misc_QuestionMark",SiU=22,SiD=22,},["MapWarehouse"]={Up="$INV_Misc_EngGizmos_17",SiU=22,SiD=22,},["MapQGivers"]={Up="$INV_Misc_Note_02",SiU=22,SiD=22,},["MapZIn"]={Up="$Spell_ChargePositive",SiU=22,SiD=22,},["MapZOut"]={Up="$Spell_ChargeNegative",SiU=22,SiD=22,},["Opts"]={Ski=true,Boo=true,Up="But",Dn="ButChk",SiU=22,SiD=22,},["Scroll"]={Scr1=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\ScrollUp",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\ScrollUp",SiU=14,SiD=12,},["Tab"]={Boo=true,Ski=true,Up="TabOff",Dn="TabOn",},["Toggle"]={Boo=true,Ski=true,Up="But",Dn="ButChk",SiU=14,SiD=14,},["QuestHdr"]={Boo=true,Ski=true,Up="RoundMinus",Dn="RoundPlus",SiU=11,SiD=11,VRGBAU="8f8f8fff",VRGBAD="8f8f8fff",},["QuestWatching"]={Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=11,SiD=11,VRGBAU="ffff3f7f",VRGBAD="dfdf2fef",},["QuestWatchMenu"]={Tip="Menu",Ski=true,Up="ButWatchMenu",Dn="ButWatchMenu",SiU=14,SiD=14,VRGBAU="ffffff7f",VRGBAD="ffffffbf",},["QuestWatchPri"]={Tip="Priorities",Ski=true,Up="ButWatchMenu",Dn="ButWatchMenu",SiU=14,SiD=14,VRGBAU="ffff7f7f",VRGBAD="ffff7fbf",},["QuestWatchShowOnMap"]={Tip="Show Quests On Map",Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=10,SiD=13,VRGBAU="3fff3f8f",VRGBAD="3fff3fdf",},["QuestWatchATrack"]={Tip="Auto Track",Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=10,SiD=13,VRGBAU="ff00ff8f",VRGBAD="ff40ffdf",},["QuestWatchGivers"]={Tip="Quest Givers",Sta1=3,Tx="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",{Siz2=10,VRGBA="ffcf3f8f",},{Siz2=13,VRGBA="ffcf3fdf",},{Siz2=13,VRGBA="8f8fffdf",}
-},["QuestWatchParty"]={Tip="Show Party Quests",Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=10,SiD=13,VRGBAU="cfcfcf8f",VRGBAD="ffffffdf",},["QuestWatch"]={Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=9,SiD=9,AlU=.3,AlD=.85,},["QuestWatchTip"]={Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=7,SiD=7,VRGBAU="00000050",VRGBAD="00000080",WaT=1
+},["Guide"]={Boo=true,Up="$INV_Misc_QuestionMark",Dn="$INV_Misc_QuestionMark",SiU=24,SiD=28,AlU=.7,AlD=1,},["Max"]={Tip="Maximize",Ski=true,Up="ButMax",Dn="ButMax",VRGBAU="ffffffff",},["MaxOn"]={Tip="Restore",Ski=true,Up="ButMax",Dn="ButMax",VRGBAU="7f7fffff",},["Min"]={Tip="Minimize",Boo=true,Ski=true,Up="ButWatchShow",Dn="ButWatchMini",VRGBAU="ffffff7f",VRGBAD="9f9fffff",},["MapAutoScale"]={Tip="Auto Scale",Boo=true,Ski=true,Up="But",Dn="ButChk",},["MapCombat"]={Up="$Ability_DualWield",SiU=22,SiD=22,},["MapEvents"]={Up="$INV_Misc_Note_03",SiU=22,SiD=22,},["MapFav"]={Up="$INV_Torch_Lit",SiU=22,SiD=22,},["MapGuide"]={Up="$INV_Misc_QuestionMark",SiU=22,SiD=22,},["MapWarehouse"]={Up="$INV_Misc_EngGizmos_17",SiU=22,SiD=22,},["MapQGivers"]={Up="$INV_Misc_Note_02",SiU=22,SiD=22,},["MapZIn"]={Up="$Spell_ChargePositive",SiU=22,SiD=22,},["MapZOut"]={Up="$Spell_ChargeNegative",SiU=22,SiD=22,},["Opts"]={Ski=true,Boo=true,Up="But",Dn="ButChk",SiU=22,SiD=22,},["Scroll"]={Scr1=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\ScrollUp",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\ScrollUp",SiU=14,SiD=12,},["Tab"]={Boo=true,Ski=true,Up="TabOff",Dn="TabOn",},["Toggle"]={Boo=true,Ski=true,Up="But",Dn="ButChk",SiU=14,SiD=14,},["QuestHdr"]={Boo=true,Ski=true,Up="RoundMinus",Dn="RoundPlus",SiU=11,SiD=11,VRGBAU="8f8f8fff",VRGBAD="8f8f8fff",},["QuestWatching"]={Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=11,SiD=11,VRGBAU="ffff3f7f",VRGBAD="dfdf2fef",},["QuestWatchMenu"]={Tip="Menu",Ski=true,Up="ButWatchMenu",Dn="ButWatchMenu",SiU=14,SiD=14,VRGBAU="ffffff7f",VRGBAD="ffffffbf",},["QuestWatchPri"]={Tip="Priorities",Ski=true,Up="ButWatchMenu",Dn="ButWatchMenu",SiU=14,SiD=14,VRGBAU="ffff7f7f",VRGBAD="ffff7fbf",},["QuestWatchShowOnMap"]={Tip="Show Quests On Map",Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=10,SiD=13,VRGBAU="737373b3",VRGBAD="3fff3fdf",},["QuestWatchATrack"]={Tip="Auto Track",Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=10,SiD=13,VRGBAU="737373b3",VRGBAD="ff40ffdf",},["QuestWatchGivers"]={Tip="Quest Givers",Sta1=3,Tx="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",{Siz2=10,VRGBA="737373b3",},{Siz2=13,VRGBA="ffcf3fdf",},{Siz2=13,VRGBA="8f8fffdf",}
+},["QuestWatchParty"]={Tip="Show Party Quests",Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=10,SiD=13,VRGBAU="737373b3",VRGBAD="4ce5ffdf",},["QuestWatch"]={Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=9,SiD=9,AlU=.3,AlD=.85,},["QuestWatchTip"]={Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=7,SiD=7,VRGBAU="00000050",VRGBAD="00000080",WaT=1
 },["QuestWatchTipItem"]={SiU=11,SiD=11,VRGBAU="ffffffc0",VRGBAD="ffffffff",WaT=1
 },["QuestWatchTarget"]={Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=12,SiD=12,AlU=.4,AlD=1,},["QuestWatchErr"]={Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=9,SiD=12,VRGBAU="ff80206f",VRGBAD="ff8020ef",WaE=1
 },["QuestWatchTrial"]={Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=9,SiD=12,VRGBAU="ffff40af",VRGBAD="ffff40ff",},["QuestListWatch"]={Boo=true,Up="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",Dn="Interface\\Addons\\Carbonite\\Gfx\\Buttons\\DotOn",SiU=9,SiD=9,VRGBAU="ffffff4f",VRGBAD="ffffffd8",},["Txt"]={RGBU="604040",RGBD="503030",},["Txt64"]={Ski=true,Up="ButEmpty64",Dn="ButEmpty64",RGBU="604040",RGBD="503030",},["Txt64B"]={Boo=true,Ski=true,Up="ButEmpty64",Dn="ButEmpty64",VRGBAU="ffffffff",VRGBAD="ff5f5fff",},["Warehouse"]={Boo=true,Up="$INV_Misc_QuestionMark",Dn="$INV_Misc_QuestionMark",SiU=18,SiD=11,},["WarehouseItem"]={Up="$INV_Misc_QuestionMark",Dn="$INV_Misc_QuestionMark",SiU=16,SiD=16,},["WarehouseProf"]={Up="Interface\\TradeSkillFrame\\UI-TradeSkill-LinkButton",Dn="Interface\\TradeSkillFrame\\UI-TradeSkill-LinkButton",SiU=16,SiD=14,UUV={0,1,0,.5},},}
@@ -6765,6 +6765,8 @@ elseif sta=="C" then
 col2="|cff808080"
 elseif qId1[qId] then
 col2="|cff80f080"
+elseif Nx.QGBlk(qId) then
+col2="|cffa0a0a0"
 else
 show=true
 end
@@ -10809,7 +10811,17 @@ self:Upd()
 end
 self.BAT1=Nx.But:Cre(self.BuM2.Frm,"QuestWatchATrack",nil,nil,43,0,"CENTER",1,1,fun,self)
 local function fun(self,but1)
-Nx.Map:SQGS(but1:GeS3())
+local v=but1:GeS3()
+if v==3 then		-- Daily only hides nearly everything: just from the menu of the map
+v=1
+end
+Nx.Map:SQGS(v)
+end
+if NxCData and not NxCData.NXQGChk then		-- Got there by a click: back to all, once
+NxCData.NXQGChk=true
+if Nx.ChO["QMapShowQuestGivers3"]==3 then
+Nx.ChO["QMapShowQuestGivers3"]=2
+end
 end
 self.BQG=Nx.But:Cre(self.BuM2.Frm,"QuestWatchGivers",nil,nil,57,0,"CENTER",1,1,fun,self)
 self.BQG:SeS3(Nx.ChO["QMapShowQuestGivers3"])
@@ -10819,6 +10831,22 @@ Nx.Que:PUT()
 end
 self.BSP=Nx.But:Cre(self.BuM2.Frm,"QuestWatchParty",nil,nil,71,0,"CENTER",1,1,fun,self)
 self.BSP:SeP2(qop.NXWWatchParty==nil or qop.NXWWatchParty)
+-- The tooltip of the switches says if they are on
+local function updSw(but1)
+Nx.But.Upd(but1)
+local on=but1.Pre and "|cff40ff40On" or "|cffa0a0a0Off"
+if but1.Sta2 then
+on=but1.Sta2==3 and "|cff9090ffDaily only" or but1.Sta2==2 and "|cff40ff40On" or "|cffa0a0a0Off"
+end
+but1.Frm.NxT=but1.Typ.Tip..": "..on
+if GameTooltip:IsOwned(but1.Frm) then
+Nx:STT(but1.Frm.NxT)
+end
+end
+for _,but1 in ipairs({self.BSOM,self.BAT1,self.BQG,self.BSP}) do
+but1.Upd=updSw
+but1:Upd()
+end
 Nx.Lis:SCF1("FontWatch",12)
 local lis=Nx.Lis:Cre(false,2,-2,100,12*3,win.Frm,not fiS2,true)
 self.Lis=lis
@@ -24943,15 +24971,10 @@ self.GIMIC=maM:ASM(coM1,"Quest Completion...")
 self.GIMICT={}
 for n=1,29 do
 local function fun(self,ite)
-local s=ite:GetChecked() and "C" or "c"
-Nx:SeQ(ite.UDa,s,time())
-if ite:GetChecked() then
-self:CPD1(ite.UDa)
-end
+local don=ite:GetChecked() and true or false
 self:UGIM()
 self.GIMC:Upd()
-local map=Nx.Map:GeM(1)
-map.Gui:UMI1()
+Nx.QGAsk(ite.UDa,don)
 end
 self.GIMICT[n]=coM1:AdI1(0,"?",fun,self)
 self.GIMICT[n]:SetChecked()
@@ -27128,6 +27151,63 @@ if not ok and Nx.DLog then
 Nx.DLog("Quest giver check",tostring(err),tostring(err))
 end
 end)
+end
+-- An earlier step of its quest chain is in our log: the NPC does not offer it yet
+function Nx.QGBlk(qId)
+local Que=Nx.Que
+if not Que.QIPv then
+Que:QICh(qId)
+end
+local id=Que.QIPv[qId]
+for _=1,50 do
+if not id then
+return false
+elseif Que.QId1 and Que.QId1[id] then
+return true
+end
+id=Que.QIPv[id]
+end
+return false
+end
+-- Quest Completion menu: ask before anything changes
+function Nx.QGAsk(qId,don)
+local Que=Nx.Que
+local que=Que.ITQ[qId]
+if not que then
+return
+end
+local s=format("Mark this quest as %scompleted?\n\n|cffffd200%s|r",don and "" or "not ",(Que:Unp(que[1])))
+if don then
+local cnt=0
+for _,id in ipairs(Que:QICh(qId)) do
+if id==qId then
+break
+end
+if Nx:GeQ(id)~="C" then
+cnt=cnt+1
+end
+end
+if cnt>0 then
+s=s..format("\n\n%d earlier step%s of its quest chain will be marked too.",cnt,cnt>1 and "s" or "")
+end
+end
+if not StaticPopupDialogs["NxQuestCompletion"] then
+StaticPopupDialogs["NxQuestCompletion"]={["text"]="%s",["button1"]=YES,["button2"]=NO,["timeout"]=0,["whileDead"]=1,["hideOnEscape"]=1,["OnAccept"]=function()
+local a=Nx.QGAskD
+if a then
+Nx:SeQ(a.Id,a.Don and "C" or "c",time())
+if a.Don then
+Que:CPD1(a.Id)
+end
+Nx.Map:GeM(1).Gui:UMI1()
+end
+end,}
+end
+if Nx.Men.Cur then
+Nx.Men.Cur:Clo2()
+end
+Nx.QGAskD={Id=qId,Don=don}
+StaticPopup_Show("NxQuestCompletion",s)
 end
 function Nx.QGEnd()
 local t={}
